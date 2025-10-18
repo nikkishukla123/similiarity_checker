@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Similarity Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-file-alt"></i> Document Similarity Analyzer</h1>
+            <p>Compare two documents and analyze their similarity using advanced NLP techniques</p>
+        </header>
+
+        <div class="controls">
+            <button onclick="loadExample()" class="btn-secondary">
+                <i class="fas fa-lightbulb"></i> Load Example
+            </button>
+            <button onclick="clearAll()" class="btn-secondary">
+                <i class="fas fa-trash"></i> Clear All
+            </button>
+        </div>
+
+        <div class="input-section">
+            <div class="text-box">
+                <div class="text-header">
+                    <h3><i class="fas fa-document"></i> Document 1</h3>
+                    <div class="word-count">Words: <span id="count1">0</span></div>
+                </div>
+                <textarea id="text1" placeholder="Enter your first document here... 
+Or paste text to compare with Document 2"></textarea>
+            </div>
+            
+            <div class="text-box">
+                <div class="text-header">
+                    <h3><i class="fas fa-document"></i> Document 2</h3>
+                    <div class="word-count">Words: <span id="count2">0</span></div>
+                </div>
+                <textarea id="text2" placeholder="Enter your second document here... 
+Or paste text to compare with Document 1"></textarea>
+            </div>
+        </div>
+
+        <div class="analyze-section">
+            <button onclick="analyzeDocuments()" class="analyze-btn" id="analyzeBtn">
+                <i class="fas fa-chart-line"></i> Analyze Similarity
+            </button>
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <span>Analyzing documents...</span>
+            </div>
+        </div>
+
+        <div id="results" class="results" style="display: none;">
+            <div class="similarity-main">
+                <div class="similarity-circle">
+                    <svg width="160" height="160" viewBox="0 0 160 160">
+                        <circle cx="80" cy="80" r="70" stroke="#e0e0e0" stroke-width="10" fill="none"></circle>
+                        <circle cx="80" cy="80" r="70" stroke="#4CAF50" stroke-width="10" fill="none" 
+                                id="similarityCircle" transform="rotate(-90 80 80)" 
+                                stroke-dasharray="439.8" stroke-dashoffset="439.8"></circle>
+                    </svg>
+                    <div class="similarity-content">
+                        <div class="score" id="similarityScore">0%</div>
+                        <div class="label">Overall Similarity</div>
+                    </div>
+                </div>
+                
+                <div class="similarity-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Cosine Similarity</div>
+                        <div class="detail-value" id="cosineSimilarity">0%</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Jaccard Similarity</div>
+                        <div class="detail-value" id="jaccardSimilarity">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="word-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-word"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="words1">0</div>
+                        <div class="stat-label">Words in Doc 1</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-word"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="words2">0</div>
+                        <div class="stat-label">Words in Doc 2</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-words"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="commonWords">0</div>
+                        <div class="stat-label">Common Words</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="word-lists">
+                <div class="word-list">
+                    <h4><i class="fas fa-share"></i> Common Words</h4>
+                    <div id="commonWordsList" class="word-tags"></div>
+                </div>
+                
+                <div class="word-list-container">
+                    <div class="word-list">
+                        <h4><i class="fas fa-unique"></i> Unique to Doc 1</h4>
+                        <div id="uniqueWords1" class="word-tags"></div>
+                    </div>
+                    
+                    <div class="word-list">
+                        <h4><i class="fas fa-unique"></i> Unique to Doc 2</h4>
+                        <div id="uniqueWords2" class="word-tags"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="error" class="error-message" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="errorText"></span>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
